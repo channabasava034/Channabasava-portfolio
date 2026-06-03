@@ -68,7 +68,7 @@ export const PERSONAL_INFO = {
   aboutText: "I am a passionate Computer Science Engineering student and an aspiring Full Stack Developer, Android Developer, and Cloud Engineer. With hands-on foundation in modern framework stacks and practical internship experience at LTIMindtree, I focus on engineering clean, modular, and optimized system designs. I enjoy solving complex algorithm problems, architecting robust API backends in Spring Boot, designing sleek reactive user experiences in React, and publishing responsive mobile applications.",
   email: "bchannabasava034@gmail.com",
   phone: "+91 9353144701", // Professional placeholder phone number can be refined
-  location: "Karnataka, Bengaluru",
+  location: "Bengaluru, Karnataka",
   github: "https://github.com/dashboard",
   linkedin: "https://www.linkedin.com/in/channabasavab060504?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   resumeUrl: "/Channabasava_Resume.pdf"

@@ -261,7 +261,7 @@ export default function Hero() {
                   {PERSONAL_INFO.name}
                 </h2>
                 <span className="text-[10px] text-slate-400 font-mono mt-1">
-                  {"RYMEC CSE STUDENT"}
+                  {"ACS CSE STUDENT"}
                 </span>
 
                 <div className="w-full mt-4 space-y-1.5 font-mono text-left bg-slate-950/80 p-3 rounded-lg border border-slate-800/80">

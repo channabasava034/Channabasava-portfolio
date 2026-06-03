@@ -6,7 +6,7 @@ export default function About() {
   const profileDetails = [
     { label: "Email", value: PERSONAL_INFO.email, icon: Mail },
     { label: "Location", value: PERSONAL_INFO.location, icon: MapPin },
-    { label: "College", value: "RYMEC College of Engineering, Bellari", icon: BookOpen },
+    { label: "College", value: "ACS college of engineering Bengaluru", icon: BookOpen },
     { label: "Degree Focus", value: "Computer Science Engineering", icon: Milestone }
   ];
 
