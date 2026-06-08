@@ -7,8 +7,6 @@ export default function Hero() {
   const [typedText, setTypedText] = useState('');
   const [roleIndex, setRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   const roles = PERSONAL_INFO.subTitles;
   const period = 100; // time between characters
@@ -40,25 +38,9 @@ export default function Hero() {
     }
   };
 
-  const handleDownloadResume = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    if (!PERSONAL_INFO.resumeUrl) return;
-
-    setIsDownloading(true);
-    setTimeout(() => {
-      setIsDownloading(false);
-      setDownloadSuccess(true);
-
-      const link = document.createElement('a');
-      link.href = PERSONAL_INFO.resumeUrl;
-      link.setAttribute('download', `Channabasava_Resume.pdf`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      setTimeout(() => setDownloadSuccess(false), 3000);
-    }, 1500);
-  };
+  const resumeDownloadUrl = PERSONAL_INFO.resumeUrl.startsWith('/')
+    ? PERSONAL_INFO.resumeUrl
+    : `/${PERSONAL_INFO.resumeUrl}`;
 
   const handleScrollToContact = () => {
     const target = document.querySelector('#contact');
@@ -166,36 +148,15 @@ export default function Hero() {
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
-              <button
+              <a
                 id="hero-cta-resume"
-                onClick={handleDownloadResume}
-                disabled={isDownloading || downloadSuccess}
-                className={`w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl border font-semibold hover:bg-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${
-                  downloadSuccess 
-                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400' 
-                    : 'border-slate-700 text-slate-300'
-                }`}
+                href={resumeDownloadUrl}
+                download="Channabasava_Resume.pdf"
+                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl border border-slate-700 text-slate-300 font-semibold hover:bg-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               >
-                {isDownloading ? (
-                  <>
-                    <svg className="animate-spin h-4 w-4 text-blue-400" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                    </svg>
-                    <span>{"Downloading..."}</span>
-                  </>
-                ) : downloadSuccess ? (
-                  <>
-                    <CheckCircle className="h-4 w-4 text-emerald-400" />
-                    <span>{"Downloaded PDF!"}</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="h-4 w-4 text-slate-400 group-hover:text-white" />
-                    <span>{"Get Resume"}</span>
-                  </>
-                )}
-              </button>
+                <Download className="h-4 w-4 text-slate-400 group-hover:text-white" />
+                <span>{"Get Resume"}</span>
+              </a>
             </motion.div>
 
             {/* Social Connect links */}
